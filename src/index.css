@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-cream-50 text-ink-700;
+    font-feature-settings: 'cv11', 'ss01';
+    background-image:
+      radial-gradient(at 0% 0%, rgba(80, 231, 255, 0.10) 0, transparent 45%),
+      radial-gradient(at 100% 0%, rgba(232, 176, 23, 0.10) 0, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    @apply bg-sun-200 text-ink-700;
+  }
+
+  h1, h2, h3, h4 {
+    @apply text-ink-700;
+    letter-spacing: -0.015em;
+  }
+
+  input, select, textarea {
+    @apply outline-none;
+  }
+
+  *:focus-visible {
+    @apply ring-2 ring-brand-300 ring-offset-2 ring-offset-cream-50 outline-none;
+    border-radius: 0.5rem;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cream-200 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cream-300;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply bg-white border border-cream-200 rounded-2xl;
+  }
+
+  .surface-soft {
+    @apply bg-white/70 backdrop-blur-sm border border-cream-200 rounded-2xl;
+  }
+
+  .heading-display {
+    @apply font-display font-semibold tracking-tight text-ink-700;
+  }
+
+  .text-muted {
+    @apply text-ink-400;
+  }
+
+  .divider {
+    @apply h-px bg-cream-200;
+  }
+
+  .lift-on-hover {
+    @apply transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-lift;
+  }
+
+  .pulse-dot::after {
+    content: '';
+    @apply absolute top-0 right-0 h-2 w-2 rounded-full bg-sky-400;
+    animation: soft-bounce 1.6s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(231, 229, 225, 0.4) 0%,
+      rgba(231, 229, 225, 0.8) 50%,
+      rgba(231, 229, 225, 0.4) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* Padrão sutil de "patinhas" — cor navy da marca */
+  .pattern-paws {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none'><g opacity='0.08' fill='%231F4068'><circle cx='12' cy='14' r='3'/><circle cx='6' cy='22' r='2.2'/><circle cx='18' cy='22' r='2.2'/><circle cx='12' cy='30' r='4.5'/><circle cx='52' cy='54' r='3'/><circle cx='46' cy='62' r='2.2'/><circle cx='58' cy='62' r='2.2'/><circle cx='52' cy='70' r='4.5'/></g></svg>");
+    background-repeat: repeat;
+  }
+
+  /* Padrão claro para fundos escuros */
+  .pattern-paws-light {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80' fill='none'><g opacity='0.10' fill='%23FFFFFF'><circle cx='12' cy='14' r='3'/><circle cx='6' cy='22' r='2.2'/><circle cx='18' cy='22' r='2.2'/><circle cx='12' cy='30' r='4.5'/><circle cx='52' cy='54' r='3'/><circle cx='46' cy='62' r='2.2'/><circle cx='58' cy='62' r='2.2'/><circle cx='52' cy='70' r='4.5'/></g></svg>");
+    background-repeat: repeat;
+  }
+}
